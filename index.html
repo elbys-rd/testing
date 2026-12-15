@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>ElFlow Barber</title>
+<meta name="claude:search" content="ElFlow Barber es una app de barbería con cuatro entradas: cliente, barbero, administrador de tienda y tienda. El cliente elige barbero, día y hora y paga con tarjeta o efectivo; el barbero ve su agenda; el admin gestiona productos, stock y pedidos. Diseño azul marino y rojo con poste de barbero. Modo demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe3;--card:#fffdf8;--ink:#2a1d14;--mut:#6e5d4e;--red:#000;--navy:#000;--line:#e2d6c2;--ok:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;margin:0;letter-spacing:.5px}h2{font-size:28px;margin:6px 0 10px}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px}
+header h1{font-size:32px;color:#fff;flex:1}header.home{flex-direction:column;padding:28px 18px;text-align:center}header.home h1{font-size:48px}header.home .pole{width:30px;height:84px;border-radius:15px}
+.pole{width:20px;height:48px;border-radius:10px;border:2px solid #fff;background:repeating-linear-gradient(135deg,#c8102e 0 8px,#fff 8px 16px,#1d4fa8 16px 24px,#fff 24px 32px);flex:none}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:600 15px Barlow;cursor:pointer}
+.demo{background:#fff3cd;color:#5a4400;font-size:13px;padding:6px 18px}
+main{max-width:640px;margin:0 auto;padding:18px}
+.big{width:100%;min-height:76px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:700 26px "Barlow Condensed",sans-serif;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}.big.red{background:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink)}input[type=file]{padding:10px}
+button.p{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 20px "Barlow Condensed",sans-serif;margin-top:16px;cursor:pointer}
+button.s{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 14px;font:600 15px Barlow;cursor:pointer}button.s.on{background:var(--navy);color:#fff}button.s.d{color:#b00020;border-color:#b00020}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d4fa8;outline-offset:2px}
+.opts{display:grid;gap:8px}.opt{min-height:52px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.opt[aria-pressed=true]{border-color:var(--red);background:rgba(0,0,0,.08)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.slots .opt{justify-content:center;min-height:46px;padding:4px}.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#b00020;font-weight:600;margin-top:10px}.okm{color:var(--ok);font-weight:600;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gap{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;background:var(--line)}
+.av{border-radius:50%;object-fit:cover;flex:none}.who{display:flex;align-items:center;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prod{text-align:center}.prod .e{font-size:44px}
+.sub{color:var(--mut);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dia{flex-direction:column;justify-content:center;text-align:center;gap:0;min-height:72px;padding:4px}.dia small{font-size:12px;color:var(--mut)}
+</style></head><body>
+<header id="hd"></header><div class="demo">Modo demo: los datos y el pago son de prueba y se guardan solo en este dispositivo.</div>
+<main id="app"></main>
+<script>
+const SERV=[{id:"corte",n:"Corte",p:400},{id:"barba",n:"Barba",p:250},{id:"combo",n:"Corte y barba",p:600}];
+const BARB=[{n:"Ángel",k:"4821",r:4.9,c:"#c8102e"},{n:"Luis",k:"3157",r:4.8,c:"#1d4fa8"},{n:"Manuel",k:"7392",r:4.7,c:"#1f7a4d"},{n:"Kevin",k:"2648",r:4.9,c:"#8a4fbf"},{n:"Rafael",k:"9015",r:4.6,c:"#d17a00"}];
+const ADMIN="7070",MIN_ANT=60,CANCEL_H=2,EST=["Realizando pedido","Listo para la entrega","Entregado"];
+const PROD0=[{id:1,n:"Pomada mate",p:450,e:"🧴",s:150},{id:2,n:"Cera de peinado",p:400,e:"🪔",s:150},{id:3,n:"Aceite de barba",p:500,e:"🫙",s:150},{id:4,n:"Champú",p:350,e:"🧼",s:150},{id:5,n:"Peine de madera",p:150,e:"🪮",s:150},{id:6,n:"Navaja clásica",p:900,e:"🔪",s:150},{id:7,n:"Gel fijador",p:300,e:"💧",s:150},{id:8,n:"Talco",p:200,e:"🌫️",s:150}];
+const HORAS=[];for(let h=9;h<19;h++){HORAS.push(h+":00");HORAS.push(h+":30")}
+const mem={},db={get(k,d){try{const v=localStorage.getItem("eb2_"+k);return v?JSON.parse(v):(mem[k]??d)}catch(e){return mem[k]??d}},set(k,v){mem[k]=v;try{localStorage.setItem("eb2_"+k,JSON.stringify(v))}catch(e){}}};
+let S={v:"home",ses:db.get("ses",null),r:{},msg:"",tab:"p",d:null,tn:""};
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),money=n=>"RD$"+Number(n).toLocaleString("es-DO");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const when=(f,h)=>{const[a,b]=h.split(":");return new Date(f+"T"+pad(a)+":"+b+":00")};
+const fmt=(f,h)=>when(f,h).toLocaleDateString("es-DO",{weekday:"short",day:"numeric",month:"short"})+", "+h;
+const norm=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const prods=()=>db.get("prods",PROD0),citas=()=>db.get("citas",[]);
+const E=m=>`<p class="err" role="alert">${m}</p>`,OK=m=>`<p class="okm">${m}</p>`;
+function av(n,foto,c,z){z=z||52;return foto?`<img class="av" src="${foto}" width="${z}" height="${z}" alt="Foto de ${n}">`:`<svg class="av" width="${z}" height="${z}" viewBox="0 0 40 40" role="img" aria-label="${n}"><circle cx="20" cy="20" r="20" fill="${c||"#14213d"}"/><text x="20" y="27" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" font-family="Barlow Condensed,sans-serif">${n.trim()[0]?.toUpperCase()||"?"}</text></svg>`}
+function go(v,msg){S.v=v;S.msg=msg||"";render()}
+function save(){db.set("ses",S.ses)}
+function salir(){S.ses=null;save();go("home")}
+const maxF=()=>{const d=new Date();d.setFullYear(d.getFullYear()+1);return ymd(d)};
+function setF(v){if(!v||v<"2000")return;if(v<ymd(new Date())||v>maxF()){S.r.fecha=null;S.r.hora=null;return go("reservar",E("Escribe una fecha válida: desde hoy hasta dentro de un año."))}S.r.fecha=v;S.r.hora=null;S.msg="";render()}
+function setD(v){if(!v||v<"2000"||v>maxF())return;S.d=v;render()}
+function libres(b,f){const cs=citas();if(when(f,"9:00").getDay()===0)return 0;return HORAS.filter(h=>when(f,h)-Date.now()>=MIN_ANT*60000&&!cs.some(c=>c.barbero===b&&c.fecha===f&&c.hora===h&&c.estado==="Activa")).length}
+/* INICIO */
+function home(){return `<button class="big red" onclick="entrar('cli')">Soy Cliente</button><button class="big" onclick="entrar('bar')">Soy Barbero</button><button class="big" onclick="entrar('adm')">Soy admin de tienda</button><button class="big" onclick="go('tienda')">Tienda</button><p class="sub" style="text-align:center">Horario: lunes a sábado, de 9:00 a. m. a 7:00 p. m.</p>`}
+function entrar(t){const s=S.ses;if(s&&s.t===t)return go(t==="cli"?"cliCuenta":t==="bar"?"barAgenda":"admPanel");go(t==="cli"?"cliLogin":t==="bar"?"barLogin":"admLogin")}
+/* CLIENTE */
+function cliCuenta(){const s=S.ses;return `<h2>Soy Cliente</h2><div class="who card">${av(s.n,s.foto,null,60)}<div><b style="font-size:19px">${s.n}</b><div class="sub">Cuenta guardada en este dispositivo</div></div></div><button class="big" onclick="go('cliHome')">Seguir con esta cuenta</button><button class="big" onclick="S.ses=null;save();go('cliLogin')">Usar otra cuenta</button><div class="gap"><button class="s" onclick="go('home')">Volver</button></div>`}
+function cliLogin(){return `<h2>Soy Cliente</h2><label for="n">Tu nombre</label><input id="n" autocomplete="name"><label for="ft">Foto de perfil (opcional)</label><input id="ft" type="file" accept="image/*"><button class="p" onclick="cliOk()">Entrar</button>${S.msg}`}
+function cliOk(){const n=$("n").value.trim();if(!n)return go("cliLogin",E("Escribe tu nombre."));const f=$("ft").files[0];
+const fin=foto=>{S.ses={t:"cli",n,foto};save();go("cliHome")};if(!f)return fin(null);
+const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);fin(c.toDataURL("image/jpeg",.7))};im.onerror=()=>go("cliLogin",E("No se pudo leer la foto. Elige otra imagen."));im.src=rd.result};rd.readAsDataURL(f)}
+function cliHome(){const s=S.ses,hoy=ymd(new Date());
+return `<div class="who card">${av(s.n,s.foto,null,60)}<div style="flex:1"><h2 style="margin:0">Hola, ${s.n}</h2><span class="sub">Elige tu barbero</span></div></div><button class="big red" onclick="go('tienda')">Tienda</button>
+${BARB.map((b,i)=>`<div class="card"><div class="who">${av(b.n,null,b.c,56)}<div style="flex:1"><b style="font-size:19px">${b.n}</b><div>★ ${b.r.toFixed(1)}</div><div class="sub">Libres hoy: ${libres(b.n,hoy)} horas</div></div><button class="s on" onclick="S.r={barbero:'${b.n}'};go('reservar')">Ver agenda</button></div></div>`).join("")}
+<h2>Mis citas</h2>${S.msg}${misCitas()}<div class="gap"><button class="s" onclick="salir()">Cerrar sesión</button></div>`}
+function misCitas(){const cs=citas().filter(c=>norm(c.nombre)===norm(S.ses.n)).sort((a,b)=>when(a.fecha,a.hora)-when(b.fecha,b.hora));
+return cs.length?cs.map(c=>{const s=SERV.find(x=>x.id===c.serv),ok=c.estado==="Activa"&&when(c.fecha,c.hora)-Date.now()>=CANCEL_H*3600000;
+return `<div class="card"><div class="row"><b>${s.n} con ${c.barbero}</b><span class="tag">${c.estado}</span></div><div>${fmt(c.fecha,c.hora)} · ${money(s.p)} · ${c.pago}</div>${c.estado==="Activa"?(ok?`<div class="gap"><button class="s d" onclick="cancelar(${c.id},false)">Cancelar cita</button></div>`:`<p class="sub">Solo puedes cancelar hasta 2 horas antes.</p>`):""}</div>`}).join(""):`<p>Aún no tienes citas. Elige un barbero para reservar.</p>`}
+function cancelar(id,barbero){const cs=citas(),c=cs.find(x=>x.id===id);
+if(!barbero&&when(c.fecha,c.hora)-Date.now()<CANCEL_H*3600000)return go(S.v,E("No puedes cancelar con menos de 2 horas de anticipación."));
+c.estado="Cancelada";db.set("citas",cs);go(S.v,OK("Cita cancelada."))}
+function reservar(){const r=S.r,b=BARB.find(x=>x.n===r.barbero),hoy=ymd(new Date());let slots="",dias="";for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const f=ymd(d),n=libres(b.n,f);dias+=`<button class="opt dia" aria-pressed="${r.fecha===f}" ${n?"":"disabled"} onclick="S.r.fecha='${f}';S.r.hora=null;S.msg='';render()"><b>${d.toLocaleDateString("es-DO",{weekday:"short"})}</b><span>${d.getDate()} ${d.toLocaleDateString("es-DO",{month:"short"})}</span><small>${n?n+" libres":"Sin horas"}</small></button>`}
+if(r.fecha){const cs=citas();slots=when(r.fecha,"9:00").getDay()===0?E("Cerrado los domingos. Elige otra fecha."):`<div class="slots">${HORAS.map(h=>{const ocu=cs.some(c=>c.barbero===b.n&&c.fecha===r.fecha&&c.hora===h&&c.estado==="Activa"),pas=when(r.fecha,h)-Date.now()<MIN_ANT*60000;return `<button class="opt" aria-pressed="${r.hora===h}" ${ocu||pas?"disabled":""} onclick="S.r.hora='${h}';render()">${h}</button>`}).join("")}</div>`}
+return `<div class="who">${av(b.n,null,b.c,56)}<div><h2 style="margin:0">${b.n}</h2>★ ${b.r.toFixed(1)}</div></div>
+<label>Servicio</label><div class="opts">${SERV.map(s=>`<button class="opt" aria-pressed="${r.serv===s.id}" onclick="S.r.serv='${s.id}';render()"><b>${s.n}</b><span>${money(s.p)}</span></button>`).join("")}</div>
+<label>Elige el día</label><div class="days">${dias}</div>${r.fecha?`<label>Horas disponibles</label>`:""}${slots}
+<label>Forma de pago</label><div class="gap"><button class="s ${r.pago==="Tarjeta"?"on":""}" onclick="S.r.pago='Tarjeta';render()">Tarjeta</button><button class="s ${r.pago==="Efectivo en la barbería"?"on":""}" onclick="S.r.pago='Efectivo en la barbería';render()">Efectivo en la barbería</button></div>
+${r.pago==="Tarjeta"?`<label for="tn">Número de tarjeta (16 dígitos)</label><input id="tn" inputmode="numeric" maxlength="16" autocomplete="cc-number"><div class="g2"><div><label for="te">Vence (MM/AA)</label><input id="te" maxlength="5" placeholder="08/28"></div><div><label for="tc">CVV</label><input id="tc" inputmode="numeric" maxlength="4" type="password"></div></div><p class="sub">Pago de prueba: no se guarda el número de tu tarjeta.</p>`:""}
+<button class="p" onclick="confirmar()">Confirmar cita</button>${S.msg}<div class="gap"><button class="s" onclick="go('cliHome')">Volver</button></div>`}
+function confirmar(){const r=S.r,e=m=>go("reservar",E(m));
+if(!r.serv)return e("Elige un servicio.");if(!r.fecha)return e("Elige un día.");if(!r.hora)return e("Elige una hora.");if(!r.pago)return e("Elige cómo vas a pagar.");
+if(when(r.fecha,r.hora)-Date.now()<MIN_ANT*60000)return e("Debes reservar con al menos 1 hora de anticipación.");
+let pago=r.pago;if(pago==="Tarjeta"){const n=$("tn").value.replace(/\s/g,""),x=$("te").value,c=$("tc").value;
+if(!/^\d{16}$/.test(n))return e("El número de tarjeta debe tener 16 dígitos.");if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(x))return e("La fecha de vencimiento debe tener el formato MM/AA.");if(!/^\d{3,4}$/.test(c))return e("El CVV debe tener 3 o 4 dígitos.");pago="Tarjeta ****"+n.slice(-4)}
+const cs=citas();if(cs.some(c=>c.barbero===r.barbero&&c.fecha===r.fecha&&c.hora===r.hora&&c.estado==="Activa"))return e("Esa hora ya está ocupada. Elige otra.");
+cs.push({id:Date.now(),serv:r.serv,barbero:r.barbero,fecha:r.fecha,hora:r.hora,nombre:S.ses.n,pago,estado:"Activa"});db.set("citas",cs);S.r={};go("cliHome",OK("Cita confirmada."))}
+/* BARBERO */
+function barLogin(){return `<h2>Soy Barbero</h2><label for="n">Tu nombre</label><input id="n"><label for="k">Código de 4 números</label><input id="k" type="password" inputmode="numeric" maxlength="4"><button class="p" onclick="barOk()">Entrar</button>${S.msg}<div class="gap"><button class="s" onclick="go('home')">Volver</button></div>`}
+function barOk(){const b=BARB.find(x=>norm(x.n)===norm($("n").value));if(!b||b.k!==$("k").value.trim())return go("barLogin",E("Nombre o código incorrecto. Revisa los datos."));S.ses={t:"bar",n:b.n};S.d=ymd(new Date());save();go("barAgenda")}
+function barAgenda(){const s=S.ses,b=BARB.find(x=>x.n===s.n),f=S.d||ymd(new Date()),cs=citas().filter(c=>c.barbero===s.n&&c.fecha===f&&c.estado==="Activa");
+return `<div class="who card">${av(b.n,null,b.c,60)}<div style="flex:1"><h2 style="margin:0">Agenda de ${b.n}</h2>★ ${b.r.toFixed(1)}</div></div><label for="f">Día</label><input id="f" type="date" max="${maxF()}" value="${f}" onchange="setD(this.value)">${S.msg}
+<p><b>${cs.length}</b> ${cs.length===1?"cita":"citas"} este día.</p>${HORAS.map(h=>{const c=cs.find(x=>x.hora===h);return `<div class="card row"><b>${h}</b>${c?`<span style="flex:1">${c.nombre} · ${SERV.find(x=>x.id===c.serv).n} · ${c.pago}</span><button class="s d" onclick="cancelar(${c.id},true)">Cancelar</button>`:`<span class="sub" style="flex:1">Libre</span>`}</div>`}).join("")}<div class="gap"><button class="s" onclick="salir()">Cerrar sesión</button></div>`}
+/* ADMIN */
+function admLogin(){return `<h2>Soy admin de tienda</h2><label for="k">Código de acceso</label><input id="k" type="password" inputmode="numeric"><button class="p" onclick="admOk()">Entrar</button>${S.msg}<div class="gap"><button class="s" onclick="go('home')">Volver</button></div>`}
+function admOk(){if($("k").value.trim()!==ADMIN)return go("admLogin",E("Código incorrecto. Inténtalo de nuevo."));S.ses={t:"adm"};save();S.tab="p";go("admPanel")}
+function admPanel(){const t=S.tab;return `<h2>Administrar tienda</h2><div class="gap" style="margin:0 0 8px"><button class="s ${t==="p"?"on":""}" onclick="S.tab='p';render()">Pedidos</button><button class="s ${t==="i"?"on":""}" onclick="S.tab='i';render()">Productos y stock</button><button class="s" onclick="salir()">Cerrar sesión</button></div>${S.msg}${t==="p"?admPedidos():admProd()}`}
+function admPedidos(){const o=db.get("pedidos",[]).slice().reverse();return o.length?o.map(x=>`<div class="card"><div class="row"><b>${x.nombre}</b><span class="tag">${x.estado}</span></div><div class="sub">Reservado: ${new Date(x.fecha).toLocaleString("es-DO",{dateStyle:"medium",timeStyle:"short"})}</div>${x.items.map(i=>`<div>${i.q} × ${i.n}</div>`).join("")}<b>${money(x.total)}</b>
+${x.estado==="Cancelado"?"":`<div class="gap">${EST.map(e=>`<button class="s ${x.estado===e?"on":""}" ${x.estado==="Entregado"?"disabled":""} onclick="estado(${x.id},'${e}')">${e}</button>`).join("")}</div>`}</div>`).join(""):`<p>Todavía no hay pedidos.</p>`}
+function estado(id,e){const o=db.get("pedidos",[]),x=o.find(y=>y.id===id);
+
+x.estado=e;db.set("pedidos",o);go("admPanel")}
+function admProd(){return `<div class="card"><b>Añadir producto</b><div class="g2"><div><label for="pe">Dibujo (emoji)</label><input id="pe" value="🧴" maxlength="4"></div><div><label for="pn">Nombre</label><input id="pn"></div><div><label for="pp">Precio (RD$)</label><input id="pp" type="number" min="1"></div><div><label for="ps">Stock</label><input id="ps" type="number" min="0"></div></div><button class="p" onclick="addProd()">Añadir producto</button></div>
+${prods().map(p=>`<div class="card row"><span style="font-size:30px">${p.e}</span><span style="flex:1"><b>${p.n}</b><br>${money(p.p)} · Stock: <b>${p.s}</b></span><button class="s" aria-label="Quitar 1 de stock" onclick="stk(${p.id},-1)">−</button><button class="s" aria-label="Sumar 1 de stock" onclick="stk(${p.id},1)">+</button><button class="s d" onclick="delProd(${p.id})">Eliminar</button></div>`).join("")}`}
+function addProd(){const n=$("pn").value.trim(),p=+$("pp").value,s=+$("ps").value;if(!n||!(p>0)||!(s>=0)||$("ps").value==="")return go("admPanel",E("Escribe nombre, precio mayor que 0 y stock."));
+const l=prods();l.push({id:Date.now(),n,p,s:Math.floor(s),e:$("pe").value||"📦"});db.set("prods",l);go("admPanel",OK("Producto añadido."))}
+function stk(id,d){const l=prods(),p=l.find(x=>x.id===id);p.s=Math.max(0,p.s+d);db.set("prods",l);go("admPanel")}
+function delProd(id){db.set("prods",prods().filter(x=>x.id!==id));go("admPanel",OK("Producto eliminado."))}
+/* TIENDA */
+function tienda(){const c=db.get("carrito",{}),l=prods(),tot=l.reduce((a,p)=>a+(c[p.id]||0)*p.p,0),n=S.tn||(S.ses&&S.ses.t==="cli"?S.ses.n:"");
+const mios=db.get("pedidos",[]).filter(x=>n&&norm(x.nombre)===norm(n)).reverse();
+return `<h2>Tienda</h2>${S.msg}<div class="g2">${l.map(p=>`<div class="card prod"><div class="e">${p.e}</div><b>${p.n}</b><div>${money(p.p)}</div><div class="sub">${p.s>0?p.s+" disponibles":"Agotado"}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="s" aria-label="Quitar uno" onclick="cant(${p.id},-1)">−</button><b>${c[p.id]||0}</b><button class="s" aria-label="Agregar uno" onclick="cant(${p.id},1)">+</button></div></div>`).join("")}</div>
+<label for="tn">Tu nombre</label><input id="tn" value="${n}" oninput="S.tn=this.value"><button class="p" onclick="pedir()">Hacer pedido · ${money(tot)}</button><div class="gap"><button class="s" onclick="vaciar()">Vaciar carrito</button></div><p class="sub">Pagas al recoger el pedido en la barbería.</p>
+<h2>Mis pedidos</h2>${mios.length?mios.map(x=>`<div class="card"><div class="row"><b>${money(x.total)}</b><span class="tag">${x.estado}</span></div>${x.items.map(i=>`<div>${i.q} × ${i.n}</div>`).join("")}${["Pendiente","Realizando pedido"].includes(x.estado)?`<div class="gap"><button class="s d" onclick="cancPed(${x.id})">Cancelar pedido</button></div>`:""}</div>`).join(""):`<p class="sub">Escribe tu nombre para ver tus pedidos.</p>`}
+<div class="gap"><button class="s" onclick="go(S.ses&&S.ses.t==='cli'?'cliHome':'home')">Volver</button></div>`}
+function cant(id,d){const c=db.get("carrito",{}),l=prods(),p=l.find(x=>x.id===id);if(d>0&&p.s<1)return go("tienda",E("No hay más unidades disponibles de este producto."));if(d<0&&!(c[id]>0))return;c[id]=(c[id]||0)+d;p.s-=d;db.set("carrito",c);db.set("prods",l);go("tienda")}
+function vaciar(){const c=db.get("carrito",{}),l=prods();l.forEach(p=>{if(c[p.id])p.s+=c[p.id]});db.set("prods",l);db.set("carrito",{});go("tienda")}
+function pedir(){const c=db.get("carrito",{}),n=$("tn").value.trim();S.tn=n;const it=prods().filter(p=>c[p.id]>0);
+if(!it.length)return go("tienda",E("Agrega al menos un producto."));if(!n)return go("tienda",E("Escribe tu nombre para hacer el pedido."));
+const o=db.get("pedidos",[]);o.push({id:Date.now(),fecha:new Date().toISOString(),nombre:n,items:it.map(x=>({id:x.id,n:x.n,q:c[x.id]})),total:it.reduce((a,x)=>a+c[x.id]*x.p,0),estado:"Pendiente"});db.set("pedidos",o);db.set("carrito",{});go("tienda",OK("Pedido enviado."))}
+function cancPed(id){const o=db.get("pedidos",[]),x=o.find(y=>y.id===id),l=prods();x.items.forEach(i=>{const p=l.find(z=>z.id===i.id);if(p)p.s+=i.q});x.estado="Cancelado";db.set("prods",l);db.set("pedidos",o);go("tienda",OK("Pedido cancelado. Las unidades volvieron al stock."))}
+function render(){const V={home,cliLogin,cliCuenta,cliHome,reservar,barLogin,barAgenda,admLogin,admPanel,tienda},h=S.v==="home";
+$("hd").className=h?"home":"";$("hd").innerHTML=`<div class="pole" aria-hidden="true"></div><h1>ElFlow Barber</h1>${h?"":`<button onclick="go('home')">Inicio</button>`}`;$("app").innerHTML=V[S.v]();window.scrollTo(0,0)}
+render();
+</script></body></html>
