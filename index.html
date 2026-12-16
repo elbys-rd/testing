@@ -3,23 +3,23 @@
 <meta name="claude:search" content="ElFlow Barber es una app de barbería con cuatro entradas: cliente, barbero, administrador de tienda y tienda. El cliente elige barbero, día y hora y paga con tarjeta o efectivo; el barbero ve su agenda; el admin gestiona productos, stock y pedidos. Diseño azul marino y rojo con poste de barbero. Modo demo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ElFlow">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Bebas+Neue&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5efe3;--card:#fffdf8;--ink:#2a1d14;--mut:#6e5d4e;--red:#000;--navy:#000;--line:#e2d6c2;--ok:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Lato,system-ui,sans-serif}
-h1,h2,h3{font-family:"Oswald",Impact,sans-serif;margin:0;letter-spacing:.5px}h2{font-size:28px;margin:6px 0 10px}
+h1,h2,h3{font-weight:400;font-family:"Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:.5px}h2{font-size:28px;margin:6px 0 10px}
 header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px}
-header h1{font-size:32px;color:#fff;flex:1}header.home{flex-direction:column;padding:28px 18px;text-align:center}header.home h1{font-size:48px}header.home .pole{width:30px;height:84px;border-radius:15px}
+header h1{font:400 26px Rye,serif;letter-spacing:0;color:#fff;flex:1}header.home{flex-direction:column;padding:28px 18px;text-align:center}header.home h1{font-size:38px}header.home .pole{width:30px;height:84px;border-radius:15px}
 .pole{width:20px;height:48px;border-radius:10px;border:2px solid #fff;background:repeating-linear-gradient(135deg,#c8102e 0 8px,#fff 8px 16px,#1d4fa8 16px 24px,#fff 24px 32px);flex:none}
 header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:600 15px Lato;cursor:pointer}
 .demo{background:#fff3cd;color:#5a4400;font-size:13px;padding:6px 18px}
 main{max-width:640px;margin:0 auto;padding:18px}
-.big{width:100%;min-height:76px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:700 26px "Oswald",sans-serif;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}.big.red{background:var(--red)}
+.big{width:100%;min-height:76px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:400 26px "Bebas Neue",sans-serif;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}.big.red{background:var(--red)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
 label{display:block;font-weight:600;margin:12px 0 4px}
 input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink)}input[type=file]{padding:10px}
-button.p{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 20px "Oswald",sans-serif;margin-top:16px;cursor:pointer}
+button.p{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:400 20px "Bebas Neue",sans-serif;margin-top:16px;cursor:pointer}
 button.s{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 14px;font:600 15px Lato;cursor:pointer}button.s.on{background:var(--navy);color:#fff}button.s.d{color:#b00020;border-color:#b00020}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d4fa8;outline-offset:2px}
 .opts{display:grid;gap:8px}.opt{min-height:52px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
@@ -50,7 +50,7 @@ const fmt=(f,h)=>when(f,h).toLocaleDateString("es-DO",{weekday:"short",day:"nume
 const norm=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const prods=()=>db.get("prods",PROD0),citas=()=>db.get("citas",[]);
 const E=m=>`<p class="err" role="alert">${m}</p>`,OK=m=>`<p class="okm">${m}</p>`;
-function av(n,foto,c,z){z=z||52;return foto?`<img class="av" src="${foto}" width="${z}" height="${z}" alt="Foto de ${n}">`:`<svg class="av" width="${z}" height="${z}" viewBox="0 0 40 40" role="img" aria-label="${n}"><circle cx="20" cy="20" r="20" fill="${c||"#14213d"}"/><text x="20" y="27" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" font-family="Oswald,sans-serif">${n.trim()[0]?.toUpperCase()||"?"}</text></svg>`}
+function av(n,foto,c,z){z=z||52;return foto?`<img class="av" src="${foto}" width="${z}" height="${z}" alt="Foto de ${n}">`:`<svg class="av" width="${z}" height="${z}" viewBox="0 0 40 40" role="img" aria-label="${n}"><circle cx="20" cy="20" r="20" fill="${c||"#14213d"}"/><text x="20" y="27" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" font-family="Bebas Neue,sans-serif">${n.trim()[0]?.toUpperCase()||"?"}</text></svg>`}
 function go(v,msg){S.v=v;S.msg=msg||"";render()}
 function save(){db.set("ses",S.ses)}
 function salir(){S.ses=null;save();go("home")}
