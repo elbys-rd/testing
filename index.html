@@ -38,22 +38,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--card);color:var(--ink);resize:vertical;margin-top:4px}
 .big,button.p{border:1px solid var(--line)}
 @keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes orbitA{0%{opacity:0;transform:rotate(0deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(54deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(414deg) translate(120px,0) scale(1)}}
-@keyframes orbitB{0%{opacity:0;transform:rotate(90deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(144deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(504deg) translate(120px,0) scale(1)}}
-@keyframes orbitC{0%{opacity:0;transform:rotate(180deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(234deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(594deg) translate(120px,0) scale(1)}}
-@keyframes orbitD{0%{opacity:0;transform:rotate(270deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(324deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(684deg) translate(120px,0) scale(1)}}
+@keyframes orbitA{0%{opacity:0;transform:rotate(0deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(54deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(774deg) translate(120px,0) scale(1)}}
+@keyframes orbitB{0%{opacity:0;transform:rotate(90deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(144deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(864deg) translate(120px,0) scale(1)}}
+@keyframes orbitC{0%{opacity:0;transform:rotate(180deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(234deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(954deg) translate(120px,0) scale(1)}}
+@keyframes orbitD{0%{opacity:0;transform:rotate(270deg) translate(0,0) scale(.3)}15%{opacity:1;transform:rotate(324deg) translate(120px,0) scale(1)}100%{opacity:1;transform:rotate(1044deg) translate(120px,0) scale(1)}}
 #bienvenida{position:fixed;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:999;cursor:pointer}
 #bienvenida{transition:opacity .5s ease}
 #bienvenida.salir{opacity:0}
 #bienvenida .pole-escena{position:relative;width:34px;height:96px;display:flex;align-items:center;justify-content:center}
 #bienvenida .pole{width:34px;height:96px}
 #bienvenida .herramientas span{position:absolute;top:50%;left:50%;margin:-17px 0 0 -17px;font-size:34px;opacity:0}
-#bienvenida .herramientas .h-arriba{animation:orbitA 5s ease-in-out .9s both}
-#bienvenida .herramientas .h-abajo{animation:orbitB 5s ease-in-out .9s both}
-#bienvenida .herramientas .h-derecha{animation:orbitC 5s ease-in-out .9s both}
-#bienvenida .herramientas .h-izquierda{animation:orbitD 5s ease-in-out .9s both}
-#bienvenida h1{font:400 44px Rye,serif;animation:aparecer .8s ease .3s both}
-#bienvenida p{font:16px Lato;color:#b9c3dd;animation:aparecer .8s ease .6s both}
+#bienvenida .herramientas .h-arriba{animation:orbitA 5s cubic-bezier(.1,.7,.15,1) .9s both}
+#bienvenida .herramientas .h-abajo{animation:orbitB 5s cubic-bezier(.1,.7,.15,1) .9s both}
+#bienvenida .herramientas .h-derecha{animation:orbitC 5s cubic-bezier(.1,.7,.15,1) .9s both}
+#bienvenida .herramientas .h-izquierda{animation:orbitD 5s cubic-bezier(.1,.7,.15,1) .9s both}
+#bienvenida h1{font:400 44px Rye,serif;animation:tituloBaja 1.6s ease both}
+@keyframes tituloBaja{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:translateY(0)}55%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(160px)}}
+#bienvenida p{font:16px Lato;color:#b9c3dd;animation:parrafoBaja 1.6s ease both}
+@keyframes parrafoBaja{0%{opacity:0;transform:translateY(8px)}35%{opacity:1;transform:translateY(0)}55%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(160px)}}
 </style></head><body>
 <header id="hd"></header><div class="demo">Modo demo: los datos y el pago son de prueba y se guardan solo en este dispositivo.</div>
 <div id="bienvenida" onclick="cerrarBienvenida()"><div class="pole-escena"><div class="pole" aria-hidden="true"></div><div class="herramientas" aria-hidden="true"><span class="h-arriba">✂️</span><span class="h-abajo">🪒</span><span class="h-derecha">🪮</span><span class="h-izquierda">💈</span></div></div><h1>ElFlow Barber</h1><p>Toca para entrar</p></div>
