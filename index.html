@@ -37,15 +37,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 :root[data-theme="dark"]{--bg:#17110c;--card:#241a12;--ink:#f3e9da;--mut:#c8b79e;--line:#3a2c1e;--ok:#4fae7c}
 textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--card);color:var(--ink);resize:vertical;margin-top:4px}
 .big,button.p{border:1px solid var(--line)}
-@keyframes girar{to{transform:rotateY(360deg)}}
 @keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes salirArriba{0%{opacity:0;transform:translate(0,0) scale(.3)}100%{opacity:1;transform:translate(0,-64px) scale(1)}}
 @keyframes salirAbajo{0%{opacity:0;transform:translate(0,0) scale(.3)}100%{opacity:1;transform:translate(0,64px) scale(1)}}
 @keyframes salirDerecha{0%{opacity:0;transform:translate(0,0) scale(.3)}100%{opacity:1;transform:translate(64px,0) scale(1)}}
 @keyframes salirIzquierda{0%{opacity:0;transform:translate(0,0) scale(.3)}100%{opacity:1;transform:translate(-64px,0) scale(1)}}
 #bienvenida{position:fixed;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:999;cursor:pointer}
-#bienvenida .pole-escena{position:relative;width:34px;height:96px;display:flex;align-items:center;justify-content:center;perspective:500px}
-#bienvenida .pole{width:34px;height:96px;animation:girar 1.6s linear infinite;transform-style:preserve-3d}
+#bienvenida{transition:opacity .5s ease}
+#bienvenida.salir{opacity:0}
+#bienvenida .pole-escena{position:relative;width:34px;height:96px;display:flex;align-items:center;justify-content:center}
+#bienvenida .pole{width:34px;height:96px}
 #bienvenida .herramientas span{position:absolute;top:50%;left:50%;margin:-17px 0 0 -17px;font-size:34px;opacity:0}
 #bienvenida .herramientas .h-arriba{animation:salirArriba .7s ease .9s both}
 #bienvenida .herramientas .h-abajo{animation:salirAbajo .7s ease 1.1s both}
@@ -253,8 +254,8 @@ if(!it.length)return(S.msg=E("Agrega al menos un producto."),render(true));if(!n
 const sub=it.reduce((a,x)=>a+c[x.id]*x.p,0),cup=cget("cupon"),aplica=cup&&S.cc&&S.cc===cup.code,desc=aplica?Math.round(sub*cup.pct/100):0,tot=sub-desc;
 const o=cget("pedidos");o.push({id:Date.now(),fecha:new Date().toISOString(),nombre:n,items:it.map(x=>({id:x.id,n:x.n,q:c[x.id]})),total:tot,desc:aplica?desc:0,cupon:aplica?cup.code:null,estado:"Pendiente"});db.set("carrito",{});S.cc="";S.msg=OK("Pedido enviado.");cset("pedidos",o)}
 function cancPed(id){const o=cget("pedidos"),x=o.find(y=>y.id===id),l=prods();x.items.forEach(i=>{const p=l.find(z=>z.id===i.id);if(p)p.s+=i.q});x.estado="Cancelado";cset("prods",l);S.msg=OK("Pedido cancelado. Las unidades volvieron al stock.");cset("pedidos",o)}
-function cerrarBienvenida(){const b=document.getElementById("bienvenida");if(!b)return;b.remove()}
-function bienvenidaSiHaceFalta(){setTimeout(()=>{if(document.getElementById("bienvenida"))cerrarBienvenida()},2800)}
+function cerrarBienvenida(){const b=document.getElementById("bienvenida");if(!b)return;b.classList.add("salir");setTimeout(()=>b.remove(),500)}
+function bienvenidaSiHaceFalta(){setTimeout(()=>{if(document.getElementById("bienvenida"))cerrarBienvenida()},6000)}
 function render(k){const y=window.scrollY,V={home,cliLogin,cliCuenta,cliHome,reservar,barLogin,barAgenda,admLogin,admPanel,tienda},h=S.v==="home";
 $("hd").className=h?"home":"";$("hd").innerHTML=`<div class="pole" aria-hidden="true"></div><h1>ElFlow Barber</h1><button onclick="toggleTheme()" aria-label="Cambiar tema">${temaActual()==="dark"?"☀️":"🌙"}</button>${S.ses&&!h?`<button onclick="salir()">Cerrar sesión</button>`:""}`;const vals={};if(k)document.querySelectorAll("#app input:not([type=file]),#app textarea").forEach(i=>{if(i.id)vals[i.id]=i.value});$("app").innerHTML=V[S.v]();if(k)for(const i in vals){const e=$(i);if(e&&!e.value)e.value=vals[i]}window.scrollTo(0,k?y:0)}
 document.documentElement.setAttribute("data-theme",temaActual());
